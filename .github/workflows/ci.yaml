@@ -23,7 +23,7 @@ env:
   REGISTRY: docker.io/${{ secrets.DOCKER_USERNAME }}
   # Why IMAGE_TAG: immutable traceability (each image maps to one commit).
   IMAGE_TAG: ${{ github.sha }}
-  TRIVY_VERSION: "0.70.0"
+  TRIVY_VERSION: "0.77.0"
   # BuildKit pip cache + one DB refresh per workflow (not per service).
   DOCKER_BUILDKIT: "1"
   TRIVY_TIMEOUT: 15m
