@@ -1,13 +1,18 @@
 # syntax=docker/dockerfile:1
 FROM python:3.13-slim
 
+RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
+ && rm -rf /var/lib/apt/lists/*
+
 RUN groupadd -r appuser && useradd -r -g appuser appuser
 
 WORKDIR /app
 
 COPY requirements.txt .
 RUN --mount=type=cache,target=/root/.cache/pip,id=clearledger-pip,sharing=locked \
-    pip install --timeout 120 --retries 10 --no-cache-dir -r requirements.txt
+    pip install --timeout 120 --retries 10 --no-cache-dir -r requirements.txt \
+    && pip uninstall -y pip
 
 COPY prom_metrics.py main.py ./
 
